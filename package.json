@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "predeploy": "node -e \"try { require('fs').rmSync('node_modules/.cache/gh-pages', { recursive: true, force: true }); } catch (e) {}\"",
     "deploy": "npm run build && gh-pages -d dist",
     "lint": "eslint .",
     "preview": "vite preview"
